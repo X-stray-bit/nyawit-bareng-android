@@ -1,0 +1,195 @@
+Nyawit Bareng — Project Specification
+
+Version: 0.1
+Status: Initial Draft
+Platform: Android
+Package ID: "com.nyawitbareng.app"
+
+1. Project Overview
+
+Nyawit Bareng is an Android application designed for Japanese language learners.
+
+Its main purpose is to make Japanese reading, OCR, dictionary lookup, and vocabulary mining easier through one integrated application.
+
+The application should prioritize:
+
+- Offline functionality.
+- Fast dictionary lookup.
+- Accurate Japanese OCR.
+- Flexible dictionary imports.
+- Convenient vocabulary mining.
+- AnkiDroid integration.
+
+2. Technology Stack
+
+- Programming language: Kotlin.
+- UI framework: Jetpack Compose.
+- Architecture: MVVM with a modular structure where appropriate.
+- Local database: Room / SQLite.
+- OCR: Google ML Kit Japanese Text Recognition.
+- Build system: Gradle.
+- Automated APK builds: GitHub Actions.
+
+3. Core Features
+
+A. Japanese OCR
+
+The application should support:
+
+1. OCR from imported images.
+2. OCR through Android screen capture.
+3. Floating overlay for convenient access while using other applications.
+4. Japanese text recognition.
+5. Word selection and dictionary lookup.
+
+Technical limitations:
+
+- Screen capture requires Android MediaProjection permission.
+- Floating overlay requires user permission.
+- Some protected applications may block screen capture.
+- OCR should work without requiring an internet connection whenever possible.
+
+B. Yomitan Dictionary Support
+
+Users should be able to import Yomitan dictionary ZIP files.
+
+Requirements:
+
+- Support common Yomitan dictionary formats.
+- Read dictionary metadata and entries.
+- Support multiple dictionaries.
+- Allow dictionary priority management.
+- Search Japanese words and kanji.
+- Display Japanese definitions and English or Indonesian definitions when available.
+- Preserve examples, readings, pitch information, and other available metadata.
+- Support dictionary history.
+
+The parser must be designed to handle different dictionary formats instead of assuming all ZIP files have identical structures.
+
+C. Audio Support
+
+Support two separate audio categories:
+
+Word Audio
+
+- Audio pronunciation of individual vocabulary.
+
+Sentence Audio
+
+- Audio pronunciation of complete example sentences.
+
+Requirements:
+
+- Import local audio files.
+- Read supported audio resources from dictionary archives when available.
+- Manual playback only.
+- Never play audio automatically.
+- Keep word and sentence audio separate.
+
+D. Vocabulary Mining
+
+Each saved vocabulary item should support:
+
+Field| Description
+Expression| Japanese vocabulary
+Reading| Kana reading
+Meaning| Dictionary definition
+Sentence| Example sentence
+WordAudio| Vocabulary audio
+SentenceAudio| Sentence audio
+Picture| Optional image
+Source| Optional source information
+
+Users should be able to review, edit, and export saved vocabulary.
+
+E. Anki Integration
+
+Primary target: AnkiDroid.
+
+Requirements:
+
+- Send vocabulary notes to AnkiDroid.
+- Map vocabulary fields to the user's selected note type.
+- Support audio and image attachments where technically possible.
+- Avoid creating duplicate notes where practical.
+- Investigate Kuma3 compatibility separately.
+
+Do not assume Kuma3 supports every AnkiDroid integration method. Test compatibility before claiming support.
+
+F. Search History
+
+- Store previously searched vocabulary.
+- Allow users to revisit previous results.
+- Provide history management.
+
+4. Privacy and Storage
+
+- Prefer local processing and local storage.
+- Do not upload user dictionaries or vocabulary without explicit permission.
+- Do not include API keys, passwords, or private tokens in the repository.
+- Keep imported dictionary data on the device.
+
+5. Development Rules
+
+1. Build features incrementally.
+2. Keep the project buildable after each major development step.
+3. Do not implement multiple complex features simultaneously.
+4. Explain important code changes.
+5. Avoid unnecessary dependencies.
+6. Do not remove existing working features without permission.
+7. Test changes before declaring a feature complete.
+8. Document known limitations.
+9. Prioritize stability and accuracy over adding features quickly.
+
+6. Development Roadmap
+
+Phase 1 — Foundation
+
+- Create Android project.
+- Configure Kotlin and Jetpack Compose.
+- Configure GitHub Actions.
+- Generate the first debug APK.
+
+Phase 2 — Main Interface
+
+- Main screen.
+- Navigation.
+- Settings.
+- Basic application theme.
+
+Phase 3 — Dictionary Engine
+
+- ZIP import.
+- Dictionary parser.
+- Dictionary search.
+- Dictionary priority.
+- Search history.
+
+Phase 4 — OCR
+
+- Image OCR.
+- Screen capture.
+- Floating overlay.
+- Text selection and lookup.
+
+Phase 5 — Vocabulary Mining
+
+- Vocabulary editor.
+- Audio management.
+- Image support.
+- Local storage.
+
+Phase 6 — Anki Integration
+
+- AnkiDroid integration.
+- Field mapping.
+- Audio and image transfer.
+- Kuma3 compatibility testing.
+
+7. Current Development Status
+
+Only the GitHub repository has been created.
+
+No application features have been implemented yet.
+
+The first milestone is a successfully built Android debug APK through GitHub Actions.
